@@ -10,7 +10,7 @@ CANDIDATE_DISTRIBUTIONS = {
         "weibull": stats.weibull_min
     }
 
-def compute_descriptive_stats(series: pd.Series) -> dict[str, float]:
+def compute_distribution_stats(series: pd.Series) -> dict[str, float]:
     clean_s = series.dropna()
     q25 = clean_s.quantile(0.25)
     q75 = clean_s.quantile(0.75)
@@ -45,7 +45,7 @@ def run_distribution_analysis(data_path: str | Path = "data/processed/cleaned_ea
     target_vars = ["mag", "depth", "rms", "inter_event_sec"]
     for var in target_vars:
         print(f"\n=== Variable: {var} ===")
-        desc = compute_descriptive_stats(df[var])
+        desc = compute_distribution_stats(df[var])
         print(
             f"Mean: {desc['mean']:.4f} | Median: {desc['median']:.4f} | "
             f"IQR: {desc['iqr']:.4f} | Skewness: {desc['skewness']:.4f} | "
